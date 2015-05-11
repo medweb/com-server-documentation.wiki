@@ -14,6 +14,36 @@ When the server must renew it's certificates, a new CSR (Certificate Signing Req
 
 2. Create or modify the certificate parameters. Refer to existing config files to see examples.
 Using an editor, edit `/etc/ssl/csr/`**`DOMAIN_NAME`**`.openssl.cnf`
+* Example config
+
+```
+[req]
+distinguished_name = req_distinguished_name
+req_extensions = v3_req
+
+[req_distinguished_name]
+countryName = Country Name (2 letter code)
+countryName_default = US
+stateOrProvinceName = State or Province Name (full name)
+stateOrProvinceName_default = FL
+localityName = Locality Name (eg, city)
+localityName_default = Orlando
+organizationalUnitName	= Organizational Unit Name (eg, section)
+organizationalUnitName_default	= My Company
+
+[ v3_req ]
+# Extensions to add to a certificate request
+basicConstraints = CA:FALSE
+keyUsage = nonRepudiation, digitalSignature, keyEncipherment
+subjectAltName = @alt_names
+
+[alt_names]
+DNS.1 = domain.name
+DNS.2 = subdomain.domain.name
+
+IP.1 = 1.2.3.4
+IP.2 = 4.3.2.1
+```
 
 3. Generate csr. This will be emailed to IT.
 `openssl req -new -out /etc/ssl/csr/`**`DOMAIN_NAME`**`.`**`YEAR`**`.csr -key /etc/ssl/private/`**`DOMAIN_NAME`**`.`**`YEAR`**`.key -config /etc/ssl/csr/`**`DOMAIN_NAME`**`.openssl.cnf`
