@@ -39,6 +39,7 @@ wsrep_node_name="<b><u>nmed</u></b>"
 
 ### iptables rules ###
 * For synchronization to work, certain ports must be added to each node's iptables configuration. Use the following code block as a guide:
+
 <pre>
 ###
 # mysql/mariadb galera cluster ports
@@ -61,6 +62,7 @@ wsrep_node_name="<b><u>nmed</u></b>"
 #
 ###
 </pre>
+
 * replace each section's ip address with one of the node's ip addresses
 * every node should have the same iptables configuration. there is no need to remove the local machine's ip rule.
 
