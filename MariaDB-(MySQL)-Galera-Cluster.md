@@ -84,3 +84,8 @@ Initialize all other nodes:
 ` sudo service mysql start`
 
 If all goes well, all nodes should now be in sync. You can test this by opening up a local mysql client connection on each node. Add a record on one node, then select the record on another. The sync should be near-instantaneous.
+
+== Restarting a server ==
+If a node needs to be restarted, or if the node has crashed or gotten disconnected, simply start the mysql service (`sudo service mysql start`) and it will automatically reconnect to the cluster and sync any changes.
+* Even if the initial server goes down, just run `sudo service mysql start`.
+* Do not add the flag `--wsrep-new-cluster` to the mysql start command as long as a single node of the cluster is still running.
