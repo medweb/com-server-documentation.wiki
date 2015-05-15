@@ -1,0 +1,84 @@
+MariaDB Galera Clusters are made up of 3 or more nodes that all keep a MariaDB (or MySQL) database in sync. If one goes down, the system can continue to accept read and write queries. When the broken node is restored, it receives updates and resumes with no downtime to the overall database.
+
+== Setup Instructions ==
+Add mariadb repository
+
+`apt-get install mariadb-galera-server`
+* Set the root password when asked. For consistency's sake, set all nodes to use the same root password.
+
+=== Galera Configuration File ===
+On each node, create the file `/etc/mysql/conf.d/galera.cnf` and use this template as a guide:
+<pre>
+[mysqld]
+#mysql settings
+binlog_format=ROW
+default-storage-engine=innodb
+innodb_autoinc_lock_mode=2
+query_cache_size=0
+query_cache_type=0
+bind-address=0.0.0.0
+
+#galera settings
+wsrep_provider=/usr/lib/galera/libgalera_smm.so
+
+#galera cluster configuration
+wsrep_cluster_name="ucf_com_cluster"
+wsrep_cluster_address="gcomm://<b>72.10.32.240</b>,<b>72.47.239.135</b>"
+
+#galera synchronization configuration
+wsrep_sst_method=rsync
+
+#galera node configuration
+wsrep_node_address="<b><u>72.10.32.240</u></b>"
+wsrep_node_name="<b><u>nmed</u></b>"
+</pre>
+
+* Replace **bolded** ip addresses with a comma-separated list of all node public ip addresses.
+* Replace <u>**bolded and underlined**</u> values with the current machine's public ip address, and the machine name (human-readable, doesn't have to mean anything important)
+** These two values are the only ones that will be different on each server's configuration file.
+
+=== iptables rules ===
+* For synchronization to work, certain ports must be added to each node's iptables configuration. Use the following code block as a guide:
+<pre>
+###
+# mysql/mariadb galera cluster ports
+###
+
+#new-med
+-A INPUT -p tcp -m tcp --dport 3306 --source <b>72.10.32.240/32</b> -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 4567 --source <b>72.10.32.240/32</b> -j ACCEPT
+-A INPUT -p udp -m udp --dport 4567 --source <b>72.10.32.240/32</b> -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 4568 --source <b>72.10.32.240/32</b> -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 4444 --source <b>72.10.32.240/32</b> -j ACCEPT
+
+#new-dev
+-A INPUT -p tcp -m tcp --dport 3306 --source <b>72.47.239.135/32</b> -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 4567 --source <b>72.47.239.135/32</b> -j ACCEPT
+-A INPUT -p udp -m udp --dport 4567 --source <b>72.47.239.135/32</b> -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 4568 --source <b>72.47.239.135/32</b> -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 4444 --source <b>72.47.239.135/32</b> -j ACCEPT
+###
+#
+###
+</pre>
+* replace each section's ip address with one of the node's ip addresses
+* every node should have the same iptables configuration. there is no need to remove the local machine's ip rule.
+
+=== debian.cnf password ===
+Edit the `/etc/mysql/debian.cnf` file on each node. Ignore the warning about changing the values.
+
+Copy the password from the primary/first node, and overwrite all other nodes' password fields with this password. Make sure that the password is copied from the server that will also be the server to initialize the cluster.
+* the `debian-sys-maint` user is a database user, not a system user. since all nodes will initially copy the databases from the primary galera startup node, the passwords within the database for that user will all be the same.
+
+=== Initialize the cluster ===
+Once all settings are set up, and the iptables rules are saved (and applied), it is time to start up the cluster.
+
+Note that the first node to start the cluster will be the master at first, and all other nodes will connect to it and copy that first node's databases. If any nodes already have any databases, they will be **overwritten**.
+
+Initialize the first node:
+`sudo service mysql start --wsrep-new-cluster`
+
+Initialize all other nodes:
+` sudo service mysql start`
+
+If all goes well, all nodes should now be in sync. You can test this by opening up a local mysql client connection on each node. Add a record on one node, then select the record on another. The sync should be near-instantaneous.
