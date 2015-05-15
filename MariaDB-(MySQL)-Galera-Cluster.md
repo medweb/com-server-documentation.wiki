@@ -1,12 +1,12 @@
 MariaDB Galera Clusters are made up of 3 or more nodes that all keep a MariaDB (or MySQL) database in sync. If one goes down, the system can continue to accept read and write queries. When the broken node is restored, it receives updates and resumes with no downtime to the overall database.
 
-== Setup Instructions ==
+## Setup Instructions ##
 Add mariadb repository
 
 `apt-get install mariadb-galera-server`
 * Set the root password when asked. For consistency's sake, set all nodes to use the same root password.
 
-=== Galera Configuration File ===
+### Galera Configuration File ###
 On each node, create the file `/etc/mysql/conf.d/galera.cnf` and use this template as a guide:
 <pre>
 [mysqld]
@@ -37,7 +37,7 @@ wsrep_node_name="<b><u>nmed</u></b>"
 * Replace <u>**bolded and underlined**</u> values with the current machine's public ip address, and the machine name (human-readable, doesn't have to mean anything important)
 ** These two values are the only ones that will be different on each server's configuration file.
 
-=== iptables rules ===
+### iptables rules ###
 * For synchronization to work, certain ports must be added to each node's iptables configuration. Use the following code block as a guide:
 <pre>
 ###
@@ -64,13 +64,13 @@ wsrep_node_name="<b><u>nmed</u></b>"
 * replace each section's ip address with one of the node's ip addresses
 * every node should have the same iptables configuration. there is no need to remove the local machine's ip rule.
 
-=== debian.cnf password ===
+### debian.cnf password ###
 Edit the `/etc/mysql/debian.cnf` file on each node. Ignore the warning about changing the values.
 
 Copy the password from the primary/first node, and overwrite all other nodes' password fields with this password. Make sure that the password is copied from the server that will also be the server to initialize the cluster.
 * the `debian-sys-maint` user is a database user, not a system user. since all nodes will initially copy the databases from the primary galera startup node, the passwords within the database for that user will all be the same.
 
-=== Initialize the cluster ===
+### Initialize the cluster ###
 Once all settings are set up, and the iptables rules are saved (and applied), it is time to start up the cluster.
 
 Note that the first node to start the cluster will be the master at first, and all other nodes will connect to it and copy that first node's databases. If any nodes already have any databases, they will be **overwritten**.
