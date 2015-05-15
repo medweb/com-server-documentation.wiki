@@ -1,10 +1,13 @@
 MariaDB Galera Clusters are made up of 3 or more nodes that all keep a MariaDB (or MySQL) database in sync. If one goes down, the system can continue to accept read and write queries. When the broken node is restored, it receives updates and resumes with no downtime to the overall database.
 
 ## Setup Instructions ##
-Add mariadb repository
+Use the following instructions (modified from [this source][setup]) to set up our servers.
 
-`apt-get install mariadb-galera-server`
-* Set the root password when asked. For consistency's sake, set all nodes to use the same root password.
+Add the mariadb repository
+
+Install the galera server
+* `apt-get install mariadb-galera-server`
+ * Set the root password when asked. For consistency's sake, set all nodes to use the same root password.
 
 ### Galera Configuration File ###
 On each node, create the file `/etc/mysql/conf.d/galera.cnf` and use this template as a guide:
@@ -38,7 +41,7 @@ wsrep_node_name="<b><u>nmed</u></b>"
 ** These two values are the only ones that will be different on each server's configuration file.
 
 ### iptables rules ###
-* For synchronization to work, certain ports must be added to each node's iptables configuration. Use the following code block as a guide:
+* For synchronization to work, [certain ports][firewall] must be added to each node's iptables configuration. Use the following code block as a guide:
 
 <pre>
 ###
@@ -91,4 +94,8 @@ If a node needs to be restarted, or if the node has crashed or gotten disconnect
 * Do not add the flag `--wsrep-new-cluster` to the mysql start command as long as a single node of the cluster is still running.
 ** If all nodes go down, the cluster must be re-initialized. Use the node that was most recently active, as it will contain the most recent transactions. Start the mysql service with `sudo service mysql start --wsrep-new-cluster`, then start the mysql service normally on all other nodes.
 
-See [this tutorial](https://www.percona.com/blog/2014/09/01/galera-replication-how-to-recover-a-pxc-cluster/) for more information.
+See [this tutorial][restore-galera] for more information.
+
+[setup]: https://blog.mariadb.org/installing-mariadb-galera-cluster-on-debian-ubuntu/
+[firewall]: http://galeracluster.com/documentation-webpages/firewallsettings.html
+[restore-galera]: https://www.percona.com/blog/2014/09/01/galera-replication-how-to-recover-a-pxc-cluster/
