@@ -96,6 +96,18 @@ If a node needs to be restarted, or if the node has crashed or gotten disconnect
 
 See [this tutorial][restore-galera] for more information.
 
+## Limitations/Problems ##
+The syncronization between galera cluster nodes only works on InnoDB databases. However, all built-in mysql tables are MyISAM. In particular, the user table.
+
+This means that the mysql.user table **is not synchronized**! If you modify the mysql.user table directly, you must manually run the same command on all nodes.
+
+However, if you follow the correct protocol for adding and modifying users, by using the `CREATE USER` and `GRANT ALL` commands, those **will** replicate. When running a Data Definition Language (DDL) command, Galera will replicate that command on all nodes automatically.
+
+Therefore, use the DDL commands for modifying users. Do *not* modify the mysql.user table directly, or else your changes will not be synced across all nodes, and you will run into permissions issues on the other nodes.
+
+[This documentation page][limitations] lists other limitations and differences for a Galera cluster vs a standalone MySql server.
+
 [setup]: https://blog.mariadb.org/installing-mariadb-galera-cluster-on-debian-ubuntu/
 [firewall]: http://galeracluster.com/documentation-webpages/firewallsettings.html
 [restore-galera]: https://www.percona.com/blog/2014/09/01/galera-replication-how-to-recover-a-pxc-cluster/
+[limitations]: http://galeracluster.com/documentation-webpages/limitations.html
