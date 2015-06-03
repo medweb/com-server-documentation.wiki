@@ -38,7 +38,9 @@ sync {
 }
 </pre>
 
+After creating or modifying this config file, you must restart the lsyncd process (service lsyncd restart).
 
+## notes 
 The 'default.rsyncssh' method uses ssh commands to move and delete
  files. this is good if the source moves a lot of files around,
  but it causes any deletions to happen before sync. that is bad
