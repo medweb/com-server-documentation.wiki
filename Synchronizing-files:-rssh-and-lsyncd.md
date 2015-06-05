@@ -1,4 +1,25 @@
-To keep the primary and secondary server web files in sync, a service called 'lsyncd' is used.
+To keep the primary and secondary server web files in sync, a service called 'lsyncd' is used. The user `www-data` is used so that new files created on one server are properly owned by the `www-data` user on any replicating servers.
+
+## Enable ssh public key login for www-data
+
+First, create a public/private key pair by using `ssh-keygen`. Run this as the `www-data` user. Next, `cat id_rsa.pub > authorized_keys` to allow for localhost logins. Then, ssh into localhost as that user in order to populate the known_hosts file.
+
+Once localhost ssh is working, rsync the `.ssh` directory to the other servers at `/var/www/.ssh`. 
+
+## Install and setup rssh
+
+Now that www-data can login to other servers, we must lock it down to only allow rsync and scp. This is done using `rssh`.
+
+Rssh is a shell designed to block logins (like `/usr/sbin/nologin`), except it does allow rsync and scp. Since we want all `/var/www/` files to be owned by www-data, it is easiest to run lsyncd as www-data.
+
+Install rssh with `apt-get install rssh`.
+
+Edit the `/etc/rssh.conf` file and uncomment `allowscp` and `allowrsync`.
+
+Modify the `/etc/passwd` file on all servers, and modify the `www-data` user to use `/usr/bin/rssh` as its login shell.
+
+
+## Install and setup lsyncd
 
 Lsyncd uses rsync to copy, move, and delete files from the source to destination. However, instead of running a cron job every X minutes, lsyncd instead uses linux kernel hooks to get notifications when any file within a directory has been changed. This way, syncs happen almost instantly (lsyncd by default queues up any sync commands in 20 second blocks so that adding tons of new files doesn't spawn a copy of rsync for each file).
 
@@ -21,7 +42,7 @@ sync {
 	target = remote_host .. ":" .. directory,
 	delete="running", -- prevents deletion of files on startup (ie when the local server comes back online, don't delete files that are new on the remote)
 	rsync = {
-		rsh = "ssh -p 22" -- define port this way. this way, you can specify a non-standard port.
+		rsh = "ssh -p 22 -l www-data -i /var/www/.ssh/id_rsa" -- define port this way. this way, you can specify a non-standard port. this also defines the login user.
 	}
 }
 -- profile 2. local -> remote_hostname2 sync
@@ -33,7 +54,7 @@ sync {
 	target = remote_host .. ":" .. directory,
 	delete="running",
 	rsync = {
-		rsh = "ssh -p 22"
+		rsh = "ssh -p 22 -l www-data -i /var/www/.ssh/id_rsa"
 	}
 }
 </pre>
@@ -75,4 +96,3 @@ sync {
 	delete="running",
 }
 ```
-
