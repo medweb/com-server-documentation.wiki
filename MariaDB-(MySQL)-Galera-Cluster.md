@@ -93,6 +93,7 @@ If a node needs to be restarted, or if the node has crashed or gotten disconnect
 * Even if the initial server goes down, just run `sudo service mysql start`.
 * Do not add the flag `--wsrep-new-cluster` to the mysql start command as long as a single node of the cluster is still running.
  * If all nodes go down, the cluster must be re-initialized. Use the node that was most recently active, as it will contain the most recent transactions. Start the mysql service with `sudo service mysql start --wsrep-new-cluster`, then start the mysql service normally on all other nodes.
+  * If the databases refuse to sync, then the galera cache may have become corrupted. In that case, stop mysql on all nodes. Start mysql with the `--wsrep-new-cluster` variable on the node with the most recent data. Then, on all other nodes, delete the `/var/lib/mysql/galera.cache` and `/var/lib/mysql/grastate.dat` files, and then start mysql on those nodes normally. They will take longer to start up, since they are syncing the entire database with the current master, but then they should all be in sync again.
 
 See [this tutorial][restore-galera] for more information.
 
