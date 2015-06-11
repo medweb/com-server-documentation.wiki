@@ -33,30 +33,26 @@ settings {
 	statusFile = "/var/log/lsyncd/lsyncd.status"
 }
 
--- profile 1. local -> remote_hostname1 sync
-directory = "/var/www/<b>web_folder</b>/"
-remote_host = "remote_hostname1"
-sync {
-	default.rsync, 
-	source = directory, 
-	target = remote_host .. ":" .. directory,
-	delete="running", -- prevents deletion of files on startup (ie when the local server comes back online, don't delete files that are new on the remote)
-	rsync = {
-		rsh = "ssh -p 22 -l www-data -i /var/www/.ssh/id_rsa" -- define port this way. this way, you can specify a non-standard port. this also defines the login user.
-	}
+sync_site_list = {
+  "med.ucf.edu",
+  "ucfhealth.com",
+  "ourmedicalcity.com",
 }
--- profile 2. local -> remote_hostname2 sync
-directory = "/var/www/<b>web_folder2</b>/"
-remote_host = "remote_hostname2"
-sync {
-	default.rsync, 
-	source = directory, 
-	target = remote_host .. ":" .. directory,
-	delete="running",
-	rsync = {
-		rsh = "ssh -p 22 -l www-data -i /var/www/.ssh/id_rsa"
+
+remote_host = "new-dev.med.ucf.edu"
+
+for _, directory in ipairs(sync_site_list) do
+	sync {
+		default.rsync,
+		source = "/var/www/" .. directory .. "/",
+		target = remote_host .. ":/var/www/" .. directory .. "/",
+		delete = "running", -- prevents deletion of files on startup (ie when a server comes back online, don't delete files that are new on the backup)
+		rsync = {
+			rsh = "ssh -p 32 -l www-data -i /var/www/.ssh/id_rsa" -- define port this way
+		},
+		delay = 3, -- run every 3 seconds instead of default 20
 	}
-}
+end
 </pre>
 
 After creating or modifying this config file, you must restart the lsyncd process (service lsyncd restart).
