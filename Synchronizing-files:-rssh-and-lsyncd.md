@@ -25,6 +25,8 @@ Lsyncd uses rsync to copy, move, and delete files from the source to destination
 
 After installing, you must create the directory `/etc/lsyncd`, and then create the file `/etc/lsyncd/lsyncd.conf.lua`. Then, configure each source and destination profile.
 
+After installing, you must also create the directory `/var/log/lysncd`.
+
 * Note: Lua comments start with `--`. Multiline comments start with "--\[\[" and end with "--\]\]".
 
 <pre>
