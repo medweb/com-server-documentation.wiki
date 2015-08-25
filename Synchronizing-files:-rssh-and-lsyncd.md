@@ -35,26 +35,19 @@ settings {
 	statusFile = "/var/log/lsyncd/lsyncd.status"
 }
 
-sync_site_list = {
-  "med.ucf.edu",
-  "ucfhealth.com",
-  "ourmedicalcity.com",
+remote_host = <b>"set.to.other.server"</b>
+
+sync {
+	default.rsync,
+	source = "/var/www/",
+	target = remote_host .. ":/var/www/",
+	delete = "running", -- prevents deletion of files on startup (ie when a server comes back online, don't delete files that are new on the backup)
+	rsync = {
+		_extra = {"--group"}, -- preserve group attr
+		rsh = "ssh -p 32 -l www-data -i /var/www/.ssh/id_rsa" -- define port this way
+	},
+	delay = 3, -- run every 3 seconds instead of default 20
 }
-
-remote_host = "new-dev.med.ucf.edu"
-
-for _, directory in ipairs(sync_site_list) do
-	sync {
-		default.rsync,
-		source = "/var/www/" .. directory .. "/",
-		target = remote_host .. ":/var/www/" .. directory .. "/",
-		delete = "running", -- prevents deletion of files on startup (ie when a server comes back online, don't delete files that are new on the backup)
-		rsync = {
-			rsh = "ssh -p 32 -l www-data -i /var/www/.ssh/id_rsa" -- define port this way
-		},
-		delay = 3, -- run every 3 seconds instead of default 20
-	}
-end
 </pre>
 
 After creating or modifying this config file, you must restart the lsyncd process (service lsyncd restart).
