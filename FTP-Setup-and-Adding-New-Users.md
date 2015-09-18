@@ -54,8 +54,8 @@ Create the proftp configuration for the edtech directory.
 * Create the file `/etc/proftpd/conf.d/edtech-files.conf` with the following config:
 
 ```
-DefaultRoot     /var/www/med.ucf.edu/    edtech
-<Directory /var/www/med.ucf.edu/production/files>
+DefaultRoot     /var/www/edtech.med.ucf.edu/    edtech
+<Directory /var/www/edtech.med.ucf.edu>
 	UserOwner "www-data"
 	GroupOwner proftp
 	Umask 002 002 
