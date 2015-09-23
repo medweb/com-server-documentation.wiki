@@ -78,3 +78,51 @@ If the user is only going to use FTP and will not be granted an SSH login, then 
 
 ## Resetting Passwords
 Since FTP accounts are the same as linux accounts, use the <code>passwd **user**</code> command to set a new password.
+
+# Dreamweaver and SFTP
+Dreamweaver seems to be unable to connect with proftp using ftps. Therefore, for edtech, SFTP was enabled.
+
+First, create the system user `edtech` as described above, adding them to the `proftp` and `www-data` groups.
+
+In `/etc/ssh/sshd_config`, edit the Subsystem line from this:
+```
+Subsystem sftp /usr/lib/openssh/sftp-server
+```
+to this: 
+```
+#Subsystem sftp /usr/lib/openssh/sftp-server
+Subsystem sftp internal-sftp
+```
+
+Then, at the bottom of the same file, add these settings to allow sftp for a specific user and lock them into a specific directory:
+```
+Match User edtech
+  ChrootDirectory /var/www/edtech
+  ForceCommand internal-sftp
+  AllowTcpForwarding no
+  PermitTunnel no
+  X11Forwarding no
+```
+
+Note: the directory `/var`, `/var/www`, and `/var/www/edtech` must all be owned by user and group `root`. This won't affect nginx's ability to display the files, as long as the directories are also all given read and execute privileges for "other".
+
+Next, create the web directory inside the edtech folder. The group sticky bit is set so that all files uploaded by the user are automatically owned by the www-data user, instead of edtech.
+```
+mkdir /var/www/edtech/edtech.med.ucf.edu
+chown www-data.www-data /var/www/edtech/edtech.med.ucf.edu
+chmod g+s /var/www/edtech/edtech.med.ucf.edu
+```
+
+Copy any existing files into that new directory, and make sure to update the ownership privileges.
+```
+cp -R existing_files/* /var/www/edtech/edtech.med.ucf.edu
+chown -R www-data.www-data /var/www/edtech/edtech.med.ucf.edu
+chmod -R g=u /var/www/edtech/edtech.med.ucf.edu
+```
+
+## Dreamweaver client login
+* Host: vps1.med.ucf.edu
+* Port: 32
+* User: edtech
+* Password: {password}
+* Protocol: SFTP
