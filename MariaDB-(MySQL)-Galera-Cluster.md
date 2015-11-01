@@ -1,5 +1,31 @@
 MariaDB Galera Clusters are made up of 3 or more nodes that all keep a MariaDB (or MySQL) database in sync. If one goes down, the system can continue to accept read and write queries. When the broken node is restored, it receives updates and resumes with no downtime to the overall database.
 
+# Troubleshooting #
+
+## Restarting a server ##
+If a node needs to be restarted, or if the node has crashed or gotten disconnected, simply start the mysql service (`sudo service mysql start`) and it will automatically reconnect to the cluster and sync any changes.
+* Even if the initial server goes down, just run `sudo service mysql start`.
+* Do not add the flag `--wsrep-new-cluster` to the mysql start command as long as a single node of the cluster is still running.
+
+### If the service mysql refuses/fails to start ###
+* If all nodes go down, the cluster must be re-initialized. Use the node that was most recently active, as it will contain the most recent transactions. 
+ * Start the mysql service with `sudo service mysql start --wsrep-new-cluster`, then start the mysql service normally on all other nodes.
+* If the databases refuse to sync, then the galera cache may have become corrupted. In that case, stop mysql on all nodes. 
+ * Start mysql with the `--wsrep-new-cluster` variable on the node with the most recent data. Then, on all other nodes, delete the `/var/lib/mysql/galera.cache` and `/var/lib/mysql/grastate.dat` files, and then start mysql on those nodes normally. They will take longer to start up, since they are syncing the entire database with the current master, but then they should all be in sync again.
+
+See [this tutorial][restore-galera] for more information.
+
+## Limitations/Problems ##
+The syncronization between galera cluster nodes only works on InnoDB databases. However, all built-in mysql tables are MyISAM. In particular, the user table.
+
+This means that the mysql.user table **is not synchronized**! If you modify the mysql.user table directly, you must manually run the same command on all nodes.
+
+However, if you follow the correct protocol for adding and modifying users, by using the `CREATE USER` and `GRANT ALL` commands, those **will** replicate. When running a Data Definition Language (DDL) command, Galera will replicate that command on all nodes automatically.
+
+Therefore, use the DDL commands for modifying users. Do *not* modify the mysql.user table directly, or else your changes will not be synced across all nodes, and you will run into permissions issues on the other nodes.
+
+[This documentation page][limitations] lists other limitations and differences for a Galera cluster vs a standalone MySql server.
+
 ## Setup Instructions ##
 Use the following instructions (modified from [this source][setup]) to set up our servers.
 
@@ -87,26 +113,6 @@ Initialize all other nodes:
 ` sudo service mysql start`
 
 If all goes well, all nodes should now be in sync. You can test this by opening up a local mysql client connection on each node. Add a record on one node, then select the record on another. The sync should be near-instantaneous.
-
-## Restarting a server ##
-If a node needs to be restarted, or if the node has crashed or gotten disconnected, simply start the mysql service (`sudo service mysql start`) and it will automatically reconnect to the cluster and sync any changes.
-* Even if the initial server goes down, just run `sudo service mysql start`.
-* Do not add the flag `--wsrep-new-cluster` to the mysql start command as long as a single node of the cluster is still running.
- * If all nodes go down, the cluster must be re-initialized. Use the node that was most recently active, as it will contain the most recent transactions. Start the mysql service with `sudo service mysql start --wsrep-new-cluster`, then start the mysql service normally on all other nodes.
-  * If the databases refuse to sync, then the galera cache may have become corrupted. In that case, stop mysql on all nodes. Start mysql with the `--wsrep-new-cluster` variable on the node with the most recent data. Then, on all other nodes, delete the `/var/lib/mysql/galera.cache` and `/var/lib/mysql/grastate.dat` files, and then start mysql on those nodes normally. They will take longer to start up, since they are syncing the entire database with the current master, but then they should all be in sync again.
-
-See [this tutorial][restore-galera] for more information.
-
-## Limitations/Problems ##
-The syncronization between galera cluster nodes only works on InnoDB databases. However, all built-in mysql tables are MyISAM. In particular, the user table.
-
-This means that the mysql.user table **is not synchronized**! If you modify the mysql.user table directly, you must manually run the same command on all nodes.
-
-However, if you follow the correct protocol for adding and modifying users, by using the `CREATE USER` and `GRANT ALL` commands, those **will** replicate. When running a Data Definition Language (DDL) command, Galera will replicate that command on all nodes automatically.
-
-Therefore, use the DDL commands for modifying users. Do *not* modify the mysql.user table directly, or else your changes will not be synced across all nodes, and you will run into permissions issues on the other nodes.
-
-[This documentation page][limitations] lists other limitations and differences for a Galera cluster vs a standalone MySql server.
 
 [setup]: https://blog.mariadb.org/installing-mariadb-galera-cluster-on-debian-ubuntu/
 [firewall]: http://galeracluster.com/documentation-webpages/firewallsettings.html
