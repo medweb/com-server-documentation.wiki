@@ -52,14 +52,15 @@ wsrep_provider=/usr/lib/galera/libgalera_smm.so
 
 #galera cluster configuration
 wsrep_cluster_name="ucf_com_cluster"
-wsrep_cluster_address="gcomm://<b>72.10.32.240</b>,<b>72.47.239.135</b>"
+wsrep_cluster_address="gcomm://72.10.32.240,72.47.239.135,70.32.91.250"
 
 #galera synchronization configuration
 wsrep_sst_method=rsync
 
 #galera node configuration
-wsrep_node_address="<b><u>72.10.32.240</u></b>"
-wsrep_node_name="<b><u>nmed</u></b>"
+wsrep_node_address="72.10.32.240"
+wsrep_node_name="vps1"
+wsrep_sst_donor=vps2,vps3,vps1
 </pre>
 
 * Replace **bolded** ip addresses with a comma-separated list of all node public ip addresses.
@@ -74,19 +75,27 @@ wsrep_node_name="<b><u>nmed</u></b>"
 # mysql/mariadb galera cluster ports
 ###
 
-#new-med
--A INPUT -p tcp -m tcp --dport 3306 --source <b>72.10.32.240/32</b> -j ACCEPT
--A INPUT -p tcp -m tcp --dport 4567 --source <b>72.10.32.240/32</b> -j ACCEPT
--A INPUT -p udp -m udp --dport 4567 --source <b>72.10.32.240/32</b> -j ACCEPT
--A INPUT -p tcp -m tcp --dport 4568 --source <b>72.10.32.240/32</b> -j ACCEPT
--A INPUT -p tcp -m tcp --dport 4444 --source <b>72.10.32.240/32</b> -j ACCEPT
+#vps1
+-A INPUT -p tcp -m tcp --dport 3306 --source 72.10.32.240/32 -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 4567 --source 72.10.32.240/32 -j ACCEPT
+-A INPUT -p udp -m udp --dport 4567 --source 72.10.32.240/32 -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 4568 --source 72.10.32.240/32 -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 4444 --source 72.10.32.240/32 -j ACCEPT
 
-#new-dev
--A INPUT -p tcp -m tcp --dport 3306 --source <b>72.47.239.135/32</b> -j ACCEPT
--A INPUT -p tcp -m tcp --dport 4567 --source <b>72.47.239.135/32</b> -j ACCEPT
--A INPUT -p udp -m udp --dport 4567 --source <b>72.47.239.135/32</b> -j ACCEPT
--A INPUT -p tcp -m tcp --dport 4568 --source <b>72.47.239.135/32</b> -j ACCEPT
--A INPUT -p tcp -m tcp --dport 4444 --source <b>72.47.239.135/32</b> -j ACCEPT
+#vps2
+-A INPUT -p tcp -m tcp --dport 3306 --source 72.47.239.135/32 -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 4567 --source 72.47.239.135/32 -j ACCEPT
+-A INPUT -p udp -m udp --dport 4567 --source 72.47.239.135/32 -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 4568 --source 72.47.239.135/32 -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 4444 --source 72.47.239.135/32 -j ACCEPT
+
+#vps3
+-A INPUT -p tcp -m tcp --dport 3306 --source 70.32.91.250/32 -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 4567 --source 70.32.91.250/32 -j ACCEPT
+-A INPUT -p udp -m udp --dport 4567 --source 70.32.91.250/32 -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 4568 --source 70.32.91.250/32 -j ACCEPT
+-A INPUT -p tcp -m tcp --dport 4444 --source 70.32.91.250/32 -j ACCEPT
+
 ###
 #
 ###
