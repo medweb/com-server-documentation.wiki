@@ -52,14 +52,14 @@ wsrep_provider=/usr/lib/galera/libgalera_smm.so
 
 #galera cluster configuration
 wsrep_cluster_name="ucf_com_cluster"
-wsrep_cluster_address="gcomm://72.10.32.240,72.47.239.135,70.32.91.250"
+wsrep_cluster_address="gcomm://<b>72.10.32.240</b>,<b>72.47.239.135</b>,<b>70.32.91.250</b>"
 
 #galera synchronization configuration
 wsrep_sst_method=rsync
 
 #galera node configuration
-wsrep_node_address="72.10.32.240"
-wsrep_node_name="vps1"
+wsrep_node_address="<b><u>72.10.32.240</u></b>"
+wsrep_node_name="<b><u>vps1</u></b>"
 wsrep_sst_donor=vps2,vps3,vps1
 </pre>
 
