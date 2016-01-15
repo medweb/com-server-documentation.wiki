@@ -13,10 +13,12 @@ If a node needs to be restarted, or if the node has crashed or gotten disconnect
 * If the databases refuse to sync, then the galera cache may have become corrupted. In that case, stop mysql on all nodes. 
  * Start mysql with the `--wsrep-new-cluster` variable on the node with the most recent data. Then, on all other nodes, delete the `/var/lib/mysql/galera.cache` and `/var/lib/mysql/grastate.dat` files, and then start mysql on those nodes normally. They will take longer to start up, since they are syncing the entire database with the current master, but then they should all be in sync again.
 
+See [this tutorial][restore-galera] for more information.
+
 #### Certificate expired
 * If the date is after January 15, 2026, the encryption certificate has expired. A new private and public key must be created and installed.
  * (This is not currently enabled). @TODO enable ssl synchronization; write instructions for replacing certificate.
-See [this tutorial][restore-galera] for more information.
+ * See this [tutorial about ssl in galera][ssl-galera] for more information.
 
 ## Limitations/Problems ##
 The syncronization between galera cluster nodes only works on InnoDB databases. However, all built-in mysql tables are MyISAM. In particular, the user table.
@@ -129,4 +131,5 @@ If all goes well, all nodes should now be in sync. You can test this by opening 
 [setup]: https://blog.mariadb.org/installing-mariadb-galera-cluster-on-debian-ubuntu/
 [firewall]: http://galeracluster.com/documentation-webpages/firewallsettings.html
 [restore-galera]: https://www.percona.com/blog/2014/09/01/galera-replication-how-to-recover-a-pxc-cluster/
+[ssl-galera]: http://system-eng.blogspot.com/2015/12/mariadb-galera-cluster-in-ubuntu-1404.html
 [limitations]: http://galeracluster.com/documentation-webpages/limitations.html
