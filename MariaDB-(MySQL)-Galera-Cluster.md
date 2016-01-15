@@ -13,6 +13,9 @@ If a node needs to be restarted, or if the node has crashed or gotten disconnect
 * If the databases refuse to sync, then the galera cache may have become corrupted. In that case, stop mysql on all nodes. 
  * Start mysql with the `--wsrep-new-cluster` variable on the node with the most recent data. Then, on all other nodes, delete the `/var/lib/mysql/galera.cache` and `/var/lib/mysql/grastate.dat` files, and then start mysql on those nodes normally. They will take longer to start up, since they are syncing the entire database with the current master, but then they should all be in sync again.
 
+#### Certificate expired
+* If the date is after January 15, 2026, the encryption certificate has expired. A new private and public key must be created and installed.
+ * (This is not currently enabled). @TODO enable ssl synchronization; write instructions for replacing certificate.
 See [this tutorial][restore-galera] for more information.
 
 ## Limitations/Problems ##
