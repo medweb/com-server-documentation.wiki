@@ -44,6 +44,8 @@ Then you must add a new directory `files` inside the ftp_location. This is where
 
 <code>chown www-data.www-data /var/www/<b>ftp_location</b>/files</code>
 
+To actually use these files in a web server, create a symlink to the files directory.
+
 ## Resetting Passwords
 Since FTP accounts are the same as linux accounts, use the <code>passwd **user**</code> command to set a new password.
 
