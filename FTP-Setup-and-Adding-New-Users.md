@@ -2,9 +2,9 @@
 
 * Users authenticate with system accounts. To add a new user, just add a new linux user on the server. Then add that user to the `proftp` and `www-data` groups.
 
-* `adduser newuser`
-* `adduser newuser proftp`
-* `adduser newuser www-data`
+* <code>adduser <b>newuser</b></code>
+* <code>adduser <b>newuser</b> proftp</code>
+* <code>adduser <b>newuser</b> www-data</code>
 
 If the user is only going to use FTP and will not be granted an SSH login, then edit the `/etc/passwd` file, and change the login shell to `/usr/bin/passwd`. This lets the user login via ssh for the sole purpose of changing their password.
 
