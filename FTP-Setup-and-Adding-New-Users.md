@@ -1,12 +1,48 @@
 # Adding New Users
 
-* Users authenticate with system accounts. To add a new user, just add a new linux user on the server. Then add that user to the `proftp` and `www-data` groups.
+* Users authenticate with system accounts. To add a new user, just add a new linux user on the server, specifying the FTP location as the user's home directory. Then add that user to the `proftp` and `www-data` groups.
 
-* <code>adduser <b>newuser</b></code>
+* <code>adduser <b>newuser</b> --home /var/www/<b>ftp_location</b>/</code>
 * <code>adduser <b>newuser</b> proftp</code>
 * <code>adduser <b>newuser</b> www-data</code>
 
 If the user is only going to use FTP and will not be granted an SSH login, then edit the `/etc/passwd` file, and change the login shell to `/usr/bin/passwd`. This lets the user login via ssh for the sole purpose of changing their password.
+
+Next, edit the `/etc/ssh/sshd_config` file and add the new user at the end of the file (for SFTP).
+
+<pre>
+Match User <b>newuser</b>
+  ChrootDirectory %h
+  ForceCommand internal-sftp
+  AllowTcpForwarding no
+  PermitTunnel no
+  X11Forwarding no
+</pre>
+
+Then, add a new config file in `/etc/proftpd/conf.d/`:
+
+<pre>
+DefaultRoot	/var/www/ftp_location/	<b>newuser</b>
+&lt;Directory /var/www/<b>ftp_location</b>&gt;
+	UserOwner "www-data"
+	GroupOwner "proftp"
+	Umask 002 002 
+	&lt;Limit ALL&gt;
+		DenyGroup !proftp
+		AllowAll
+	&lt;/Limit&gt;
+&lt;/Directory&gt;
+</pre>
+
+Finally, you must make root own <code>/var/www/<b>ftp_location</b>/</code>.
+
+<code>chown root.root /var/www/<b>ftp_location</b>/</code>
+
+Then you must add a new directory `files` inside the ftp_location. This is where your FTP users will actually read and write files. Due to chrooting and ownership by root, they cannot modify files in the base directory and must navigate to the files directory.
+
+<code>mkdir /var/www/<b>ftp_location</b>/files</code>
+
+<code>chown www-data.www-data /var/www/<b>ftp_location</b>/files</code>
 
 ## Resetting Passwords
 Since FTP accounts are the same as linux accounts, use the <code>passwd **user**</code> command to set a new password.
