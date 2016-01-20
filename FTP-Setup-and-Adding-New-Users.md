@@ -1,4 +1,4 @@
-## Adding New Users
+# Adding New Users
 
 * Users authenticate with system accounts. To add a new user, just add a new linux user on the server. Then add that user to the `proftp` and `www-data` groups.
 
@@ -59,7 +59,7 @@ chmod -R g=u /var/www/edtech/edtech.med.ucf.edu
 * Password: {password}
 * Protocol: SFTP
 
-## Initial Setup
+# Initial Setup
 `apt-get install proftpd`
 
 Select `standalone` mode.
