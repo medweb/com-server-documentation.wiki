@@ -44,7 +44,15 @@ Then you must add a new directory `files` inside the ftp_location. This is where
 
 <code>chown www-data.www-data /var/www/<b>ftp_location</b>/files</code>
 
+Restart proftpd and ssh.
+
+`service ssh restart`
+
+`server proftpd restart`
+
 To actually use these files in a web server, create a symlink to the files directory.
+
+<code>ln -s /var/www/<b>ftp_location</b>/files /var/www/<b>site</b>/production/files</code>
 
 ## Resetting Passwords
 Since FTP accounts are the same as linux accounts, use the <code>passwd **user**</code> command to set a new password.
