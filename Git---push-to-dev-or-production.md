@@ -13,6 +13,17 @@ sudo adduser stephen git
 sudo adduser matt git
 ```
 
+The user git must be able to pull changes from github, so create an ssh key for that user.
+ * `sudo -u git ssh-keygen`
+
+Next, copy the public key to the medweb GitHub account repository.
+ * `sudo -u git cat /home/git/.ssh/id_rsa.pub`
+
+In GitHub, go to the repository settings and add a deploy key. Write access is not required to pull.
+
+
+
+
 ### Client initial setup ###
 
 Next, both stephen and matt have to add their ssh-key to the git user (or else they'll have to type the git user password everytime they push).
