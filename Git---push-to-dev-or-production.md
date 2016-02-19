@@ -1,0 +1,33 @@
+Instead of logging into the server and pulling git updates, we push to the remote branch from our local machines.
+
+### Server initial setup ###
+
+To do this, a new user `git` must be created, and the themes folder must be owned by git.
+
+These commands will create the user git (set a good password), and then add other users to the git group. www-data must be added to be able to read the files, and stephen and matt are added to be able to login and push as the user.
+
+```
+sudo adduser git
+sudo adduser www-data git
+sudo adduser stephen git
+sudo adduser matt git
+```
+
+### Client initial setup ###
+
+Next, both stephen and matt have to add their ssh-key to the git user (or else they'll have to type the git user password everytime they push).
+
+From their local machine, run this command.
+ * `ssh-copy-id git@vps1.med.ucf.edu`
+
+Next, from their local machine, run the following inside the theme directory in order to add a new remote push destination.
+ * `git remote add dev git@vps1.med.ucf.edu:/var/www/med.ucf.edu/dev/wp-content/themes/`
+ * `git remote add production git@vps1.med.ucf.edu:/var/www/med.ucf.edu/production/wp-content/themes/`
+
+### Client - push to dev or production ###
+
+From then on, to push to dev, on their local machine, type this:
+ * `git push dev master` or `git push dev otherbranch`
+
+Similarly, push to production by typing:
+ * `git push production master` or `git push production otherbranch`
