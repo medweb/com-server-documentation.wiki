@@ -21,8 +21,17 @@ Next, copy the public key to the medweb GitHub account.
 
 In GitHub, go to profile settings and add an ssh key.
 
+#### Clone instructions
+
 Finally, pull the theme using the git user, and add a config setting to allow remote pushes.
  * `sudo -u git git clone git@github.com:medweb/Themes.git /var/www/med.ucf.edu/dev/wp-content/themes`
+ * `cd /var/www/med.ucf.edu/dev/wp-content/themes` 
+ * `sudo -u git git config receive.denyCurrentBranch updateInstead`
+
+#### Existing repository instructions
+
+For a repository that already exists, change the ownership of files to user `git`, then update the config to allow remote pushes.
+ * `sudo chown -R git.git /var/www/med.ucf.edu/dev/wp-content/themes`
  * `cd /var/www/med.ucf.edu/dev/wp-content/themes` 
  * `sudo -u git git config receive.denyCurrentBranch updateInstead`
 
