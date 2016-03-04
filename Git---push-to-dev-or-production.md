@@ -16,10 +16,10 @@ sudo adduser matt git
 The user git must be able to pull changes from github, so create an ssh key for that user.
  * `sudo -u git ssh-keygen`
 
-Next, copy the public key to the medweb GitHub account repository.
+Next, copy the public key to the medweb GitHub account.
  * `sudo -u git cat /home/git/.ssh/id_rsa.pub`
 
-In GitHub, go to the repository settings and add a deploy key. Write access is not required to pull.
+In GitHub, go to profile settings and add an ssh key.
 
 Finally, pull the theme using the git user, and add a config setting to allow remote pushes.
  * `sudo -u git git clone git@github.com:medweb/Themes.git /var/www/med.ucf.edu/dev/wp-content/themes`
