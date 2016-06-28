@@ -43,8 +43,8 @@ From their local machine, run this command.
  * `ssh-copy-id git@vps1.med.ucf.edu`
 
 Next, from their local machine, run the following inside the theme directory in order to add a new remote push destination.
- * `git remote add dev git@vps1.med.ucf.edu:/var/www/med.ucf.edu/dev/wp-content/themes/`
- * `git remote add production git@vps1.med.ucf.edu:/var/www/med.ucf.edu/production/wp-content/themes/`
+ * `git remote add dev ssh://git@vps1.med.ucf.edu:32/var/www/med.ucf.edu/dev/wp-content/themes/`
+ * `git remote add production ssh://git@vps1.med.ucf.edu:32/var/www/med.ucf.edu/production/wp-content/themes/`
 
 ### Client - push to dev or production ###
 
