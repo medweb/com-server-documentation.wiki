@@ -175,9 +175,9 @@ Set the username and password to be the same as our staging database (`com_stg_a
 
 Remove the default folder it wants to sync.
 
-Finally, add all the individual web folders (such as `/var/www/med.ucf.edu/production`).
-
 ### Connecting servers
 After following the setup instructions on each server, you must link the servers so that they can be authorized to sync with one another.
 
-Go to Actions->Show ID and copy the long text string. In the
+Go to Actions->Show ID and copy the long text string. In the other server, add a remote server and paste in the string. Do the same on vps3 until all 3 servers list the other two.
+
+Finally, add all the individual web folders (such as `/var/www/med.ucf.edu/production`) on vps1, and share the production folders with vps2.
