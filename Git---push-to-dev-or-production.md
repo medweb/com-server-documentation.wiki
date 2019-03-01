@@ -1,6 +1,6 @@
 Instead of logging into the server and pulling git updates, we push to the remote branch from our local machines.
 
-### Server initial setup ###
+## Server initial setup ##
 
 To do this, a new user `git` must be created, and the themes folder must be owned by git.
 
@@ -21,21 +21,59 @@ Next, copy the public key to the medweb GitHub account.
 
 In GitHub, go to profile settings and add an ssh key.
 
-#### Clone instructions
+## Clone instructions ##
 
-Finally, pull the theme using the git user, and add a config setting to allow remote pushes.
- * `sudo -u git git clone git@github.com:medweb/Themes.git /var/www/med.ucf.edu/dev/wp-content/themes`
- * `cd /var/www/med.ucf.edu/dev/wp-content/themes` 
- * `sudo -u git git config receive.denyCurrentBranch updateInstead`
+Replace the various fields in the example, such as 'dev', 'YOUR-REPOSITORY', 'YOUR-THEME-NAME', and others as needed.
 
-#### Existing repository instructions
+Run all commands as root (even the git clone command, as the root key is in our repo, but not the www-data key)
 
-For a repository that already exists, change the ownership of files to user `git`, then update the config to allow remote pushes.
- * `sudo chown -R git.git /var/www/med.ucf.edu/dev/wp-content/themes`
- * `cd /var/www/med.ucf.edu/dev/wp-content/themes` 
- * `sudo -u git git config receive.denyCurrentBranch updateInstead`
+1. Clone the repository using 'root' to the folder '/var/www/repositories/dev'
 
-### Client initial setup ###
+  `cd /var/www/repositories/dev; git clone --bare git@github.com:medweb/YOUR-REPOSITORY.git`
+
+2. Change the owner to 'www-data'
+
+  `chown -R www-data. /var/www/repositories/dev/YOUR-REPOSITORY.git`
+
+3. Create a Post-Receive hook that will push any files it receives to the actual web host directory
+
+Example:
+`nano YOUR-REPOSITORY.git/hooks/post-receive`
+```
+#!/bin/sh
+GIT_WORK_TREE=/var/www/YOUR-WEBSITE/dev/wp-content/themes/YOUR-THEME-NAME git checkout -f
+```
+4. Mark the hook as executable
+
+  `chmod +x YOUR-REPOSITORY.git/hooks/post-receive`
+
+5. Make sure the GIT_WORK_TREE folder exists. If it doesn't, create an empty folder.
+
+  ```
+  mkdir -p /var/www/YOUR-WEBSITE/dev/wp-content/themes/YOUR-THEME-NAME
+  chown www-data. /var/www/YOUR-WEBSITE/dev/wp-content/themes/YOUR-THEME-NAME
+  ```
+
+6. Give the `git` user access to the folder.
+
+  ```
+  setfacl -R -d -m u:git:rwx /var/www/nursing.ucf.edu/dev/wp-content/themes/YOUR-THEME-NAME
+  setfacl -R -m u:git:rwx /var/www/nursing.ucf.edu/dev/wp-content/themes/YOUR-THEME-NAME
+  ```
+
+7. To push the repository the first time, simpy run the hook manually, or make a trivial change remotely
+   and push the change to the branch.
+
+  ```
+  cd /var/www/repositories/dev/YOUR-REPOSITORY.git
+  ./hooks/post-receive
+  chown -R www-data. /var/www/YOUR-WEBSITE/dev/wp-content/themes/YOUR-THEME-NAME
+  ```
+
+For production, follow the same setup, but place the repository in the 'production' subfolder and
+change the post-receive hook to point to the production folder. Similarly, for plugins, use the 'plugin' folder instead of the 'theme' folder.
+
+## Client initial setup ##
 
 Next, both stephen and matt have to add their ssh-key to the git user (or else they'll have to type the git user password everytime they push).
 
