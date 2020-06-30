@@ -12,10 +12,10 @@ The home page, index.html, is a simple html file that proves nginx is running. I
 ### Check PHP
 Uses a single php `echo` command. If there is no php interpreter running, this page will throw an error. This likely means that both the `php5-fpm` and `hhvm` services are not running. If this page renders correctly, at least one of those interpreters is running correctly.
 * Problem: 502 Server Error
-* Solution: Restart php7.0-fpm. `sudo service php7.0-fpm restart`
+* Solution: Restart php7.4-fpm. `sudo service php7.4-fpm restart`
 
-### Check php7.0-fpm
-A php page that runs explicitly using the php5-fpm interpreter. If it renders correctly, then php7.0-fpm is running properly.
+### Check php7.4-fpm
+A php page that runs explicitly using the php5-fpm interpreter. If it renders correctly, then php7.4-fpm is running properly.
 * Problem: 502 Server Error
 * Solution: Restart php5-fpm. `sudo service php5-fpm restart`
 
@@ -24,7 +24,7 @@ A php page that runs a select query on a test database. If it renders correctly,
 * Problem: 500 Server Error
 * Solution: Restart mysql. `sudo service mysql restart`
 * Problem: 502 Server Error
-* Solution: Restart php7.0-fpm. `sudo service php7.0-fpm restart`
+* Solution: Restart php7.4-fpm. `sudo service php7.4-fpm restart`
 
 ### Switch to VPS1
 A link to check these processes on vps1.med.ucf.edu
