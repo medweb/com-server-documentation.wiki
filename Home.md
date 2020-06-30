@@ -10,6 +10,11 @@ If the status page shows vps2 up but vps1 down for any services, the first step 
 
 * [How to transfer to vps2 and work on vps1](https://github.com/medweb/com-server-documentation/wiki/How-to-failover-to-vps2-and-work-on-vps1)
 
+### Failover/tertiary server
+In the event that both servers are down (that is, the nginx service is unavailable for both servers), the "load balancer"/"netscaler" service provided by IT will automatically point our 4 primary websites to their respective tertiary backup servers. These servers are hosted by COMIT, and the files and database entries are copied to them every night.
+
+The only file that is unique to the tertiary server is the `wp-config.php` file. It is set up to point to the internal sql databases, and it also has a line of code added to prevent users from logging into the website. If you absolutely have to login to the failover servers, you must FTP to the server: `sftp://production.med.ucf.edu`. Modify the `wp-config.php` file, editing the line with `define('AUTH_KEY', ...`. Remove the `. rand()` piece and save the file. This will allow logins again, as the auth_key is normally randomized on each page load for the tertiary server.
+
 ### Database fixes
 Follow this guide to fix the database, in the event the service fails to start properly. If the site is showing a database connection problem, or if the debug site shows php is running but the mysql connection is failing, you may need to force the database cluster to reinitialize
 * [Reinitialize database - mysql galera cluster startup](https://github.com/medweb/com-server-documentation/wiki/Reinitializing-the-database---mysql-galera-cluster-startup)
