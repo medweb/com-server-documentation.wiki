@@ -1,5 +1,23 @@
 Welcome to the com-server-documentation wiki!
 
+## Logging in
+
+If you're on a mac, run this command in your terminal:
+
+<pre>ssh <b>username</b>@vps1.med.ucf.edu -p 32</pre>
+
+On windows, get Putty and connect to vps1.med.ucf.edu and specify port 32.
+
+Almost all the commands listed on this wiki require you to run them as root, so generally you'll switch to the root user after logging in.
+
+`sudo -i`
+
+## Rebooting
+
+To reboot a server, there are two options. The recommended option is a standard reboot, which requires logging in and issuing a `reboot` command.
+
+The other option is to login to [Media Temple's website](https://ac.mediatemple.net/login.mt), go to the server admin page for the server in question, and click the reboot button.
+
 ## Emergency documentation
 
 If the site is down, rebooting vps1 is usually a good first step to take. Also, check [vps1.med.ucf.edu](https://vps1.med.ucf.edu) and [vps2.med.ucf.edu](https://vps2.med.ucf.edu) for [server status](https://github.com/medweb/com-server-documentation/wiki/VPS-Uptime-Utility-Check) to diagnose the problem.
