@@ -2,6 +2,9 @@ MariaDB Galera Clusters are made up of 3 or more nodes that all keep a MariaDB (
 
 # Troubleshooting #
 
+## Check disk space ##
+Run a quick `du -h` on the server. If the hard drive is full, go to [this guide](https://github.com/medweb/com-server-documentation/wiki/Disk-space) instead. Otherwise, continue.
+
 ## Restarting a server ##
 If a node needs to be restarted, or if the node has crashed or gotten disconnected, simply start the mysql service (`sudo service mysql start`) and it will automatically reconnect to the cluster and sync any changes.
 * Even if the initial server goes down, just run `sudo service mysql start`.
