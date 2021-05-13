@@ -18,3 +18,7 @@ The only file that is unique to the tertiary server is the `wp-config.php` file.
 ### Database fixes
 Follow this guide to fix the database, in the event the service fails to start properly. If the site is showing a database connection problem, or if the debug site shows php is running but the mysql connection is failing, you may need to force the database cluster to reinitialize
 * [Reinitialize database - mysql galera cluster startup](https://github.com/medweb/com-server-documentation/wiki/Reinitializing-the-database---mysql-galera-cluster-startup)
+
+### Disk space
+If the server fails to boot, or if the database just won't start, it's possible the server is out of disk space. Follow this guide to check and resolve.
+* [Disk space recovery](https://github.com/medweb/com-server-documentation/wiki/Disk-space)
