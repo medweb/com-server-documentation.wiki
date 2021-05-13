@@ -19,7 +19,7 @@ The largest partition is the one we care about, as that houses the database, web
 Note the `Avail` and `Use%` numbers. The hard drive should be below 90% usage. If it goes above that, we need to delete files.
 
 ### ncdu - find where space has gone
-`du` shows how much space is taken. To find out exactly what folders are using up space, run the interactive command `ncdu`.
+`df` shows how much space is taken. To find out exactly what folders are using up space, run the interactive command `ncdu`.
 
 `ncdu /`
 
