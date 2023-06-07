@@ -1,8 +1,8 @@
 pswatcher (process watcher) is a daemon that ensures specific other daemons are still running. This user-configured service is used to automatically restart a watched service that has crashed or is otherwise not running.
 
 Currently, it watches for:
-* php7.0-fpm
-* mysqld
+* php8.1-fpm
+* mariadb
 * nginx
 * syncthing
 
