@@ -8,10 +8,10 @@ Run these commands for vps1, vps2, and vps3. Open up a new command terminal for 
 1. SSH to the server
 * `ssh vps1.med.ucf.edu -P 32`
 2. Disable process monitor
-* `service ps-watcher stop`
-3. Shut down mysql if there are any currently running.
-* `service mysql stop`
-* `kill $(ps aux | grep '[m]ysql' | awk '{print $2}')`
+* `systemctl stop ps-watcher`
+3. Shut down mariadb if there are any currently running.
+* `systemctl stop mariadb`
+* `kill $(ps aux | grep '[m]aria' | awk '{print $2}')`
 
 ## Determine the server that can bootstrap the cluster.
 Run this command on each server. 
