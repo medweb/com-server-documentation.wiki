@@ -1,5 +1,5 @@
 ## Purpose
-VPS1 is our primary server, with VPS2 being the failover (VPS3 is needed for database Galera clusters, but it does not host any files). If any work needs to be done on VPS1, you should disable `nginx`, which will force the load balancer to detect vps1 as down and fail over to vps2.
+VPS1 is our primary server, with VPS2 and VPS3 being the failover. If any work needs to be done on VPS1, you should disable `nginx`, which will force the load balancer to detect vps1 as down and fail over to vps2.
 
 If you have already tried rebooting the server, or if you need to work on the server prior to rebooting, you'll need to disable the automatic process watcher first.
 
