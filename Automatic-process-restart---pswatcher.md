@@ -10,17 +10,17 @@ Note: it will automatically restart any service you specifically tell to stop. I
 
 ## Config file
 ```
-[/etc/php/7.0/fpm/php-fpm.conf]
+[/etc/php/8.1/fpm/php-fpm.conf]
 occurs = none
-action = service php7.0-fpm restart
+action = systemctl restart php8.1-fpm
 
 [/usr/sbin/mysqld]
 occurs = none
-action = service mysql restart
+action = systemctl restart mariadb
 
 [/usr/sbin/nginx]
 occurs = none
-action = service nginx restart
+action = systemctl restart nginx
 
 [/usr/bin/syncthing]
 occurs = none
