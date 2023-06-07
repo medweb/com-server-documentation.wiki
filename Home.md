@@ -20,7 +20,7 @@ The other option is to login to [Media Temple's website](https://ac.mediatemple.
 
 ## Emergency documentation
 
-If the site is down, rebooting vps1 is usually a good first step to take. Also, check [vps1.med.ucf.edu](https://vps1.med.ucf.edu) and [vps2.med.ucf.edu](https://vps2.med.ucf.edu) for [server status](https://github.com/medweb/com-server-documentation/wiki/VPS-Uptime-Utility-Check) to diagnose the problem.
+If the site is down, rebooting vps1 is usually a good first step to take. Also, check [vps1.med.ucf.edu](https://vps1.med.ucf.edu) and [vps2.med.ucf.edu](https://vps2.med.ucf.edu) and [vps3.med.ucf.edu](https://vps3.med.ucf.edu) for [server status](https://github.com/medweb/com-server-documentation/wiki/VPS-Uptime-Utility-Check) to diagnose the problem.
 
 * [Server status guide](https://github.com/medweb/com-server-documentation/wiki/VPS-Uptime-Utility-Check)
 
