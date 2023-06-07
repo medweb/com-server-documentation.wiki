@@ -9,9 +9,9 @@ If you have already tried rebooting the server, or if you need to work on the se
 2. Switch to root
 * `sudo -i`
 3. Disable the [automatic process watcher](https://github.com/medweb/com-server-documentation/wiki/Automatic-process-restart---pswatcher)
-* `service ps-watcher stop`
+* `systemctl stop ps-watcher`
 4. Disable nginx
-* `service nginx stop`
+* `systemctl stop nginx`
 * At this point, vps1 will stop responding to web requests, and the external server monitoring software will notice the server is down.
 5. Take care of any changes, updates, etc needed to get vps1 fully operational.
 
@@ -23,6 +23,6 @@ At this point, you can either reboot the server or you can manually re-enable ng
 OR
 
 6. Start nginx
-* `service nginx start`
+* `systemctl start nginx`
 7. Start automatic process monitor
-* `service ps-watcher start`
+* `systemctl start ps-watcher`
