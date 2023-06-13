@@ -37,7 +37,7 @@ If vps1 had been offline for a while, choose vps2. Otherwise, your best bet is t
 ## Bootstrap the galera cluster
 Run the following command on the server that has `safe_to_bootstrap: 1`.
 
-* `service mysql start --wsrep-new-cluster`
+* `service mariadb start --wsrep-new-cluster`
 
 If that command fails, you'll need to google the error message and attempt to debug. Having the cluster fail to start at this point is outside of this document's steps (sorry).
 
