@@ -6,13 +6,13 @@ MariaDB Galera Clusters are made up of 3 or more nodes that all keep a MariaDB (
 Run a quick `df -h` on the server. If the hard drive is full, go to [this guide](https://github.com/medweb/com-server-documentation/wiki/Disk-space) instead. Otherwise, continue.
 
 ## Restarting a server ##
-If a node needs to be restarted, or if the node has crashed or gotten disconnected, simply start the mysql service (`sudo service mysql start`) and it will automatically reconnect to the cluster and sync any changes.
-* Even if the initial server goes down, just run `sudo service mysql start`.
+If a node needs to be restarted, or if the node has crashed or gotten disconnected, simply start the mysql service (`sudo service mariadb start`) and it will automatically reconnect to the cluster and sync any changes.
+* Even if the initial server goes down, just run `sudo service mariadb start`.
 * Do not add the flag `--wsrep-new-cluster` to the mysql start command as long as a single node of the cluster is still running.
 
 ### If the service mysql refuses/fails to start ###
 * If all nodes go down, the cluster must be re-initialized. Use the node that was most recently active, as it will contain the most recent transactions. 
- * Start the mysql service with `sudo service mysql start --wsrep-new-cluster`, then start the mysql service normally on all other nodes.
+ * Start the mysql service with `sudo service mariadb start --wsrep-new-cluster`, then start the mysql service normally on all other nodes.
 * If the databases refuse to sync, then the galera cache may have become corrupted. In that case, stop mysql on all nodes. 
  * Start mysql with the `--wsrep-new-cluster` variable on the node with the most recent data. Then, on all other nodes, delete the `/var/lib/mysql/galera.cache` and `/var/lib/mysql/grastate.dat` files, and then start mysql on those nodes normally. They will take longer to start up, since they are syncing the entire database with the current master, but then they should all be in sync again.
 
