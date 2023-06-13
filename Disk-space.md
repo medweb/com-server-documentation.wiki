@@ -3,15 +3,14 @@ After logging into the server, run this command to get an idea of the free disk 
 `df -h`
 
 ```bash
-Filesystem         Size  Used Avail Use% Mounted on
-/dev/ploop41708p1  152G  137G  8.8G  95% /
-none               8.0G     0  8.0G   0% /sys/fs/cgroup
-none               8.0G     0  8.0G   0% /dev
-tmpfs              8.0G     0  8.0G   0% /dev/shm
-tmpfs              1.7G  196K  1.6G   1% /run
-tmpfs              5.0M     0  5.0M   0% /run/lock
-none               8.0G     0  8.0G   0% /run/shm
-tmpfs              1.6G     0  1.6G   0% /run/user/0
+Filesystem      Size  Used Avail Use% Mounted on
+tmpfs           795M  1.1M  794M   1% /run
+/dev/vda1       155G  124G   32G  80% /
+tmpfs           3.9G     0  3.9G   0% /dev/shm
+tmpfs           5.0M     0  5.0M   0% /run/lock
+/dev/vda15      105M  6.1M   99M   6% /boot/efi
+/dev/sda        200G   76G  125G  38% /mnt/volume_nyc1_01
+tmpfs           795M  4.0K  795M   1% /run/user/0
 ```
 
 The largest partition is the one we care about, as that houses the database, web files, backups, configs, and most of the operating system.
@@ -39,8 +38,3 @@ Still, it is a good idea to delete older backups if the hard drive is getting fu
 Sometimes, log files get extremely large. You can delete files in `/var/log/nginx` and `/var/log/mysql` without any issue. If other folders within `/var/log` are eating up a huge amount of space, it is likely fine to delete those files as well.
 
 Be sure to keep the folder around, though. Only delete the files. Some programs will have issues if the root folder is deleted.
-
-### Emergency disk space
-If the filesystem gets 100% full, sometimes the server won't even boot up, or ssh connections will fail. In this case, you need to login to media temple and go to the server admin page. In there is a section for an emergency extra hard drive space.
-
-Once activated, you should be able to then go into another admin section to boot up the server. Login and delete files to bring down the space immediately, so that the extra space itself doesn't get used up.
