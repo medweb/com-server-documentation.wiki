@@ -6,23 +6,24 @@ Currently, it watches for:
 * nginx
 * syncthing
 
-Note: it will automatically restart any service you specifically tell to stop. If you need to do maintenance or need one of these watched services to remain turned off for testing purposes, you must first disable pswatcher or temporarily modify the pswatcher.conf file and restart pswatcher.
+Note: it will automatically restart any service you specifically tell to stop. If you need to do maintenance or need one of these watched services to remain turned off for testing purposes, you must first disable pswatcher or temporarily modify the ps-watcher.conf file and restart pswatcher.
 
-## Config file
+## Config file - `/etc/ps-watcher.conf`
 ```
 [/etc/php/8.1/fpm/php-fpm.conf]
 occurs = none
-action = systemctl restart php8.1-fpm
+action = systemctl restart php8.1-fpm.service
 
-[/usr/sbin/mysqld]
+[/usr/sbin/mariadbd]
 occurs = none
-action = systemctl restart mariadb
+action = systemctl restart mariadb.service
 
 [/usr/sbin/nginx]
 occurs = none
-action = systemctl restart nginx
+action = systemctl restart nginx.service
 
 [/usr/bin/syncthing]
 occurs = none
 action = systemctl restart syncthing@www-data.service
+
 ```
